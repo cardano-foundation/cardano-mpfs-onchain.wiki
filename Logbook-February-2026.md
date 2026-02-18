@@ -44,11 +44,44 @@ Issue: [#10][i10]
 
 Issue: [#10][i10]
 
-- Opened [feat: enforce ADA refunds to requesters in Modify transactions #14][14] — `max_fee` in State, `fee` in Request, positional refund outputs
+- Merged [feat: enforce ADA refunds to requesters in Modify transactions #14][14] — `max_fee` in State, `fee` in Request, positional refund outputs
+- Closed [#10][i10]
 
 ### Test DSL (PV)
 
-- Opened [refactor: fluent builder DSL for E2E tests #15][15] — `Cage` class with PromiseLike chaining, migration test reduced from ~440 to ~48 lines
+- Merged [refactor: fluent builder DSL for E2E tests #15][15] — `Cage` class with PromiseLike chaining, migration test reduced from ~440 to ~48 lines
+
+## Wednesday 18th
+
+### Time-gated phases (PV)
+
+Issue: [#8][i8]
+
+- Merged [feat: time-gated request phases and Reject redeemer #16][16] — three exclusive time phases per request (Phase 1: oracle Modify, Phase 2: requester Retract, Phase 3: oracle Reject) enforced on-chain via `tx.validity_range`
+- Closed [#8][i8]
+
+### Formal verification (PV)
+
+- Merged [feat: formal phase proofs (Lean 4) + corresponding fuzz tests #17][17] — Lean 4 machine-checked proofs for time-phase logic, 6 Aiken property-based fuzz tests
+- Merged [feat: Lean 4 theorems for lib.ak token handling #19][19] — 7 machine-checked theorems mirroring Aiken unit tests
+- Merged [docs: explain security relevance of each theorem and property][docs-sec]
+
+### Code organization (PV)
+
+- Merged [refactor: separate tests into dedicated modules #18][18] — moved phase fuzz tests to `cage.props.ak`, library tests to `lib.tests.ak`
+
+### Dev tooling (PV)
+
+- Merged [Add lean4 compiler to dev shell #20][20]
+- Merged [chore: add direnv support #21][21]
+
+[16]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/16
+[17]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/17
+[18]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/18
+[19]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/19
+[20]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/20
+[21]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/21
+[docs-sec]: https://github.com/cardano-foundation/cardano-mpfs-onchain/commit/9fce1c1
 
 [1]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/1
 [2]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/2
