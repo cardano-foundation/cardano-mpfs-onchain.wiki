@@ -75,6 +75,21 @@ Issue: [#8][i8]
 - Merged [Add lean4 compiler to dev shell #20][20]
 - Merged [chore: add direnv support #21][21]
 
+## Thursday 19th
+
+### Time params refactor (PV)
+
+Issue: [#22][i22]
+
+- Merged [refactor: move time params from validator params to State datum #23][23] — moved `process_time` and `retract_time` from validator parameters to State datum for per-request configuration
+- Merged [docs: update mkdocs after time-params-to-datum refactor #26][26]
+- Closed [#22][i22]
+
+### Open work (PV)
+
+- Opened [#24][i24] — per-token completeness proof strategy
+- Opened [#25][i25] — use reference scripts for migration transactions
+
 [16]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/16
 [17]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/17
 [18]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/18
@@ -98,3 +113,8 @@ Issue: [#8][i8]
 [i8]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/8
 [i9]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/9
 [i10]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/10
+[i22]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/22
+[i24]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/24
+[i25]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/25
+[23]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/23
+[26]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/26
