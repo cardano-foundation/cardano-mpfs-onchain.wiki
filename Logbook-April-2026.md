@@ -45,13 +45,24 @@ artefact and `E2E_GENESIS_DIR` set in CI.
 
 ## Tuesday 28th
 
-### Split state and request validators (PR #50) (PV)
+### Split state and request validators (PV)
+
+- Opened [feat: split cage state and request validators #50][50]
+- Opened [feat: add Blaster UPLC property bridge #51][51]
 
 Big on-chain redesign: split the global state validator and the request validator into
 two independent scripts. Removed the validator-coupling that was forcing every request to
 attach the state validator (and vice-versa). Exposed Aiken checks (`aiken-check`,
 `aiken-build`) so CI uses `.#checks` rather than `nix develop -c just …`.
 
+## Wednesday 29th
+
+### Split state and request validators (PV)
+
+- Merged [feat: split cage state and request validators #50][50]
+
 [34]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/34
 [41]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/41
 [43]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/43
+[50]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/50
+[51]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/51
