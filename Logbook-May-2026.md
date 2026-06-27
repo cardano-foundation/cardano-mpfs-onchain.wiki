@@ -1,5 +1,11 @@
 # Logbook — May 2026
 
+> **Week of May 25** — Dependency modernization: bumped the Haskell cage to GHC 9.12.3
+> and cardano-node 10.7.0, then tightened the sublibrary dependencies so the cage only
+> pulls in pure sublibraries (mpf-write, mpf-test-lib, tx-build) rather than the full
+> library closures. This reduces the build graph and sets a clean baseline for the
+> facts-only migration work arriving from the offchain side.
+
 ## Monday 25th
 
 ### GHC 9.12.3 / node 10.7.0 (PV)

@@ -1,10 +1,21 @@
 # Logbook — April 2026
 
+> **Week of Mar 30** — CI maintenance only: upgraded GitHub Actions to Node.js 24.
+> The heavy redesign work begins next week.
+
 ## Friday 3rd
 
 ### CI maintenance (PV)
 
 - Merged [Update GitHub Actions to Node.js 24 #34][34]
+
+> **Week of Apr 13** — A significant on-chain redesign week. The `Reject` redeemer was
+> replaced with a `RequestAction` parameter on `Modify` (action as data, not a
+> constructor), removing a script and unifying the offchain modify/accept/reject path.
+> This was followed immediately by the fair-fee model (validator charges `tx.fee + tip`
+> instead of a fixed `max_fee`) and then the TypeScript E2E suite was replaced entirely
+> with Haskell cage tx builders, merging cardano-mpfs-cage into the repo for a single
+> source of truth on on-chain types.
 
 ## Monday 13th
 
@@ -31,6 +42,13 @@ Replaced the fixed `max_fee` with the fair-fee model — the validator now charg
 Replaced the TypeScript E2E suite with Haskell cage tx builders [#43][43] and merged
 cardano-mpfs-cage into this repo as a Haskell package. One source of truth for on-chain
 types, with idiomatic test infrastructure.
+
+> **Week of Apr 27** — Two large structural changes. Per-token cage parameterization
+> landed Monday: each cage instance is now parameterized by its token, owners can sweep
+> leftover state on cage end, and CI gained an E2E sweep job. Tuesday–Wednesday saw the
+> biggest on-chain redesign yet: the global state and request validators were split into
+> two independent scripts, removing the coupling that forced both scripts onto every
+> transaction.
 
 ## Monday 27th
 
