@@ -1,5 +1,10 @@
 # Logbook — June 2026
 
+> **Week of Jun 1** — Migrated CI to the builder-new self-hosted runners, dropped the
+> broken `mpf-test-lib` cage library dependency, and fixed the reject refund min-UTxO
+> invariant — three separate issues that had been queued up after the May sublibrary
+> work settled.
+
 ## Monday 1st
 
 ### NixOS runners (PV)
@@ -12,6 +17,11 @@
 
 - Merged [fix: drop mpf-test-lib from cage library #61][61]
 - Merged [Fix reject refund min-UTxO top-up invariant #62][62]
+
+> **Week of Jun 22** — A plain-language introduction page was added to the docs to
+> help non-expert readers understand what MPFS does on-chain. Then the CI was migrated
+> to the nix-enabled ARC runner fleet, and work opened on an optional staking-script
+> ownership hook — a new validator extension landing at the end of the week.
 
 ## Monday 22nd
 
