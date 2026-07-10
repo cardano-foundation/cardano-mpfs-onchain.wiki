@@ -18,10 +18,12 @@
 - Merged [fix: drop mpf-test-lib from cage library #61][61]
 - Merged [Fix reject refund min-UTxO top-up invariant #62][62]
 
-> **Week of Jun 22** — A plain-language introduction page was added to the docs to
-> help non-expert readers understand what MPFS does on-chain. Then the CI was migrated
-> to the nix-enabled ARC runner fleet, and work opened on an optional staking-script
-> ownership hook — a new validator extension landing at the end of the week.
+> **Week of Jun 22** — A plain-language introduction page landed in the docs to help
+> non-expert readers grasp what MPFS does on-chain, then CI moved onto the nix-enabled
+> ARC runner fleet. The week closed on a new validator extension: an optional
+> staking-script ownership hook that lets a cage authorize `Modify`/`End` through a
+> staking-script withdrawal instead of an owner signature — opened Friday and merged
+> Saturday the 27th.
 
 ## Monday 22nd
 
@@ -42,9 +44,36 @@
 - Merged [ci: run on nix-enabled-runners #67][67]
 - Opened [feat: add optional staking-script ownership hook #71][71]
 
+## Saturday 27th
+
+### Staking-script ownership hook (PV)
+
+Issue: [#68][i68]
+
+- Merged [feat: add optional staking-script ownership hook #71][71] — `State` gains an optional `stake_script` hook; when set, `Modify`/`End` can be authorized via a staking-script withdrawal instead of an owner signature
+
+> **Week of Jun 29** — With the ownership hook merged, focus shifted to proving it
+> end-to-end. A first cut of the staking-script withdrawal E2E was set aside and
+> reopened cleanly rebased on main, which merged Tuesday — driving a full
+> register-credential → boot → insert → Modify → End flow with withdrawals on devnet,
+> plus the tx-builder wiring needed to author it.
+
+## Tuesday 30th
+
+### Staking-script withdrawal E2E (PV)
+
+Issue: [#72][i72]
+
+- Merged [e2e: staking-script withdrawal path #75][75] — devnet E2E for `stake_script = Some` cages plus the tx-builder wiring; full register → boot → insert → Modify → End with withdrawals
+- Closed [e2e: staking-script withdrawal path #74][74] — first cut, superseded by #75 (cleanly rebased on main after #71 merged)
+
 [60]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/60
 [61]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/61
 [62]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/62
 [65]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/65
 [67]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/67
 [71]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/71
+[74]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/74
+[75]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/75
+[i68]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/68
+[i72]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/72
