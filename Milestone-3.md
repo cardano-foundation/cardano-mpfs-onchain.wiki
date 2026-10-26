@@ -1,8 +1,8 @@
 # Permissionless multi-oracle registries
 
-Last reconciled: **2026-10-26T11:06:16Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
+Last reconciled: **2026-10-26T12:17:54Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
 
-The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107), and its documentation is published. The open points are decided (PR #119) and the Lean model is being updated for them. No validator, builder or conformance work has started.
+The design is decided, modelled in Lean (78 theorems proved), independently audited and merged, and documented on the published site. The open points are settled (#116 closed). Registry rules, request tokens and oracle conditions were decided next (PR #122) and still need the Lean update. No validator, builder or conformance work has started.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -24,19 +24,20 @@ gantt
     Registry design decided [landed] :done, registry-design, 2025-01-01, 1d
     Design proved in Lean and audited [landed] :done, lean-model, 2025-01-02, 1d
     Design documented for readers [delivered] :done, design-documentation, 2025-01-03, 1d
-    Open registry points settled [in-progress] :active, open-points, 2025-01-02, 1d
+    Open registry points settled [landed] :done, open-points, 2025-01-02, 1d
+    Registries constrained by rules and oracle conditions [in-progress] :active, registry-rules, 2025-01-03, 1d
     section Executable model and conformance
     Executable model and replay corpus [planned] :executable-model, 2025-01-03, 1d
-    Validators conform to the model [planned] :conformance-tests, 2025-01-05, 1d
+    Validators conform to the model [planned] :conformance-tests, 2025-01-06, 1d
     section On-chain validators
-    One request script for every registry [planned] :request-script, 2025-01-03, 1d
-    Anyone folds approved requests [planned] :registry-fold, 2025-01-04, 1d
-    Requests settle or return after the deadline [planned] :request-exits, 2025-01-04, 1d
+    One request script for every registry [planned] :request-script, 2025-01-04, 1d
+    Anyone folds approved requests [planned] :registry-fold, 2025-01-05, 1d
+    Requests settle or return after the deadline [planned] :request-exits, 2025-01-05, 1d
     section Off-chain transactions and queries
-    Requesters, oracles and folders can act and find work [planned] :builders-queries, 2025-01-05, 1d
+    Requesters, oracles and folders can act and find work [planned] :builders-queries, 2025-01-06, 1d
     section Assurance, cost and operations
-    Fold cost measured on a devnet [planned] :devnet-cost, 2025-01-06, 1d
-    Shipped cages and new registries coexist [planned] :coexistence-docs, 2025-01-05, 1d
+    Fold cost measured on a devnet [planned] :devnet-cost, 2025-01-07, 1d
+    Shipped cages and new registries coexist [planned] :coexistence-docs, 2025-01-06, 1d
     Lean proofs checked with the locked toolchain [landed] :done, lean-ci, 2025-01-01, 1d
 ```
 
@@ -49,7 +50,8 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Registry design decided](#registry-design) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
 | [Design proved in Lean and audited](#lean-model) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
 | [Design documented for readers](#design-documentation) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | delivered | paolino |
-| [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | in-progress | paolino |
+| [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | landed | paolino |
+| [Registries constrained by rules and oracle conditions](#registry-rules) | enabler | Unticketed work | in-progress | paolino |
 
 <a id="registry-design"></a>
 
@@ -113,15 +115,33 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket for all four points; each may become its own decision. [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116).
 
-**Now — in-progress:** Decided and recorded (PR #119 merged): one tag per oracle; an on-chain price notice per oracle; ordering by the folder and hold-up by oracles accepted; everything specified in CDDL describing the Plutus Data encoding, names hashed with blake2b-256 over a role-led tuple. The Lean model is being updated for tags per oracle, price notices and role-led names.
+**Now — landed:** Decided and recorded (PR #119): one tag per oracle, an on-chain price notice per oracle, ordering and hold-up accepted, everything in CDDL with role-led hashed names. The Lean model was extended to 78 theorems and independently audited (statement audit passed; no mutant survived), merged in PR #121; #116 closed.
 
 **Acceptance:** Each point recorded in the decision record; the Lean model updated where a decision changes it.
 
 **Dependencies:** [Registry design decided](#registry-design)
 
-**Next:** Finish the Lean update, then a fresh statement and mutation audit; close #116 when it lands.
+**Next:** None; later decisions are tracked as their own stories.
 
-**Evidence:** [PR #119 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119)
+**Evidence:** [PR #119 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119), [PR #121 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/121)
+
+<a id="registry-rules"></a>
+
+### Registries constrained by rules and oracle conditions
+
+**As registry creator, I want to constrain writes with an on-chain rule, possibly without any oracle, and let oracles attach the conditions their judgment depends on, so that simple registries need no oracle, and approvals stay valid only while what the oracles assumed still holds.**
+
+**Tracking:** Unticketed work. Decision recorded in PR #122. The Lean model update and its audits have no ticket yet; filing one waits for the operator to staff the work.
+
+**Now — in-progress:** Decided and recorded (PR #122): a rule is a compiled minting policy minting the request token at creation; every request carries a request token; a registry needs an oracle or a rule; approvals may carry oracle conditions bound in their names; the condition language gains present; empty folds are allowed. Not yet in the Lean model.
+
+**Acceptance:** Lean model updated and independently audited for rules, request tokens, present and oracle conditions.
+
+**Dependencies:** [Open registry points settled](#open-points)
+
+**Next:** Staff the Lean update and its audits; file a ticket for it.
+
+**Evidence:** [PR #122 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122)
 
 ## Executable model and conformance
 
@@ -186,7 +206,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** Validator and policy pass the conformance corpus; negative tests for every guard in the semantic-atom ledger.
 
-**Dependencies:** [Open registry points settled](#open-points); [Design proved in Lean and audited](#lean-model)
+**Dependencies:** [Open registry points settled](#open-points); [Design proved in Lean and audited](#lean-model); [Registries constrained by rules and oracle conditions](#registry-rules)
 
 **Next:** Start after the encodings are decided.
 
@@ -204,7 +224,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** Conformance corpus passes; negative tests for missing approval, false condition, wrong order, duplicate request and underpaid oracle.
 
-**Dependencies:** [One request script for every registry](#request-script)
+**Dependencies:** [One request script for every registry](#request-script); [Registries constrained by rules and oracle conditions](#registry-rules)
 
 **Next:** Start with the request script.
 
@@ -318,6 +338,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4aced001e240996a3b9aee936ac4a1cafa46a2607ddd5451720b3c031b5be1e8`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `273135fdfe661e957f8e5da3276743170a3bc9c45b1872ae045fe515c928da92`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

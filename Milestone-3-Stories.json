@@ -3,9 +3,9 @@
   "title": "Permissionless multi-oracle registries",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
-  "updatedAt": "2026-10-26T11:06:16Z",
+  "updatedAt": "2026-10-26T12:17:54Z",
   "operationalState": "running",
-  "summary": "The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107), and its documentation is published. The open points are decided (PR #119) and the Lean model is being updated for them. No validator, builder or conformance work has started.",
+  "summary": "The design is decided, modelled in Lean (78 theorems proved), independently audited and merged, and documented on the published site. The open points are settled (#116 closed). Registry rules, request tokens and oracle conditions were decided next (PR #122) and still need the Lean update. No validator, builder or conformance work has started.",
   "groups": [
     {
       "id": "design-and-proof",
@@ -149,10 +149,10 @@
         "note": "One ticket for all four points; each may become its own decision."
       },
       "owner": "paolino",
-      "state": "in-progress",
-      "summary": "Decided and recorded (PR #119 merged): one tag per oracle; an on-chain price notice per oracle; ordering by the folder and hold-up by oracles accepted; everything specified in CDDL describing the Plutus Data encoding, names hashed with blake2b-256 over a role-led tuple. The Lean model is being updated for tags per oracle, price notices and role-led names.",
+      "state": "landed",
+      "summary": "Decided and recorded (PR #119): one tag per oracle, an on-chain price notice per oracle, ordering and hold-up accepted, everything in CDDL with role-led hashed names. The Lean model was extended to 78 theorems and independently audited (statement audit passed; no mutant survived), merged in PR #121; #116 closed.",
       "acceptance": "Each point recorded in the decision record; the Lean model updated where a decision changes it.",
-      "next": "Finish the Lean update, then a fresh statement and mutation audit; close #116 when it lands.",
+      "next": "None; later decisions are tracked as their own stories.",
       "dependencies": [
         "registry-design"
       ],
@@ -160,6 +160,38 @@
         {
           "label": "PR #119 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119"
+        },
+        {
+          "label": "PR #121 merged",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/121"
+        }
+      ]
+    },
+    {
+      "id": "registry-rules",
+      "group": "design-and-proof",
+      "title": "Registries constrained by rules and oracle conditions",
+      "kind": "enabler",
+      "persona": "registry creator",
+      "want": "to constrain writes with an on-chain rule, possibly without any oracle, and let oracles attach the conditions their judgment depends on",
+      "benefit": "simple registries need no oracle, and approvals stay valid only while what the oracles assumed still holds",
+      "tracking": {
+        "kind": "unticketed",
+        "tickets": [],
+        "note": "Decision recorded in PR #122. The Lean model update and its audits have no ticket yet; filing one waits for the operator to staff the work."
+      },
+      "owner": "paolino",
+      "state": "in-progress",
+      "summary": "Decided and recorded (PR #122): a rule is a compiled minting policy minting the request token at creation; every request carries a request token; a registry needs an oracle or a rule; approvals may carry oracle conditions bound in their names; the condition language gains present; empty folds are allowed. Not yet in the Lean model.",
+      "acceptance": "Lean model updated and independently audited for rules, request tokens, present and oracle conditions.",
+      "next": "Staff the Lean update and its audits; file a ticket for it.",
+      "dependencies": [
+        "open-points"
+      ],
+      "evidence": [
+        {
+          "label": "PR #122 merged",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122"
         }
       ]
     },
@@ -247,7 +279,8 @@
       "next": "Start after the encodings are decided.",
       "dependencies": [
         "open-points",
-        "lean-model"
+        "lean-model",
+        "registry-rules"
       ],
       "evidence": []
     },
@@ -275,7 +308,8 @@
       "acceptance": "Conformance corpus passes; negative tests for missing approval, false condition, wrong order, duplicate request and underpaid oracle.",
       "next": "Start with the request script.",
       "dependencies": [
-        "request-script"
+        "request-script",
+        "registry-rules"
       ],
       "evidence": []
     },

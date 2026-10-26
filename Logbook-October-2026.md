@@ -34,6 +34,13 @@ Merged [#108][108] and then [#107][107], both with all six checks green; the des
 
 Settled the open points of [#116][i116] and recorded them in [docs(specs): settle tags, prices, ordering, hold-up and encodings #119][119]: one tag per oracle, so each oracle finds its work across every registry with one query; an on-chain price notice per oracle, so wallets can price a registry; ordering by the folder and hold-up by oracles accepted, with fairness left to oracle policy; and everything specified in CDDL describing the Plutus Data encoding, with names hashed over a role-led tuple. The Lean model update for these decisions has started.
 
+### Tags, prices and rules (PV)
+
+The Lean model was extended for tags per oracle, price notices and role-led names and audited again: the statement audit passed and no mutant survived ([feat(lean): tags per oracle, price notices and role-led names #121][121], closing [#116][i116]). The documentation site gained a light and dark theme toggle ([#120][120]). Then registries gained rules: a rule is a compiled minting policy that mints the request token and checks each request once at creation, reaching the tree only by demanding conditions that the fold proves; every request now carries a request token; a registry needs an oracle or a rule; oracles may attach conditions to their approvals so that an approval is only usable while what they assumed still holds ([docs(specs): registry rules, request tokens and oracle conditions #122][122]).
+
+[120]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/120
+[121]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/121
+[122]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122
 [119]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119
 [107]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107
 [108]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108
