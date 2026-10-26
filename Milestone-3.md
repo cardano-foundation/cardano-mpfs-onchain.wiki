@@ -1,8 +1,8 @@
 # Permissionless multi-oracle registries
 
-Last reconciled: **2026-10-26T10:26:25Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
+Last reconciled: **2026-10-26T11:06:16Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
 
-The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107); its documentation is published on the documentation site. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.
+The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107), and its documentation is published. The open points are decided (PR #119) and the Lean model is being updated for them. No validator, builder or conformance work has started.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -24,7 +24,7 @@ gantt
     Registry design decided [landed] :done, registry-design, 2025-01-01, 1d
     Design proved in Lean and audited [landed] :done, lean-model, 2025-01-02, 1d
     Design documented for readers [delivered] :done, design-documentation, 2025-01-03, 1d
-    Open registry points settled [decision] :crit, open-points, 2025-01-02, 1d
+    Open registry points settled [in-progress] :active, open-points, 2025-01-02, 1d
     section Executable model and conformance
     Executable model and replay corpus [planned] :executable-model, 2025-01-03, 1d
     Validators conform to the model [planned] :conformance-tests, 2025-01-05, 1d
@@ -49,7 +49,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Registry design decided](#registry-design) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
 | [Design proved in Lean and audited](#lean-model) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
 | [Design documented for readers](#design-documentation) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | delivered | paolino |
-| [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | decision | paolino |
+| [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | in-progress | paolino |
 
 <a id="registry-design"></a>
 
@@ -113,15 +113,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket for all four points; each may become its own decision. [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116).
 
-**Now — decision:** Not started. Tag per registry or per oracle; ordering as an auction; hold-up by complementary oracles; CBOR in CDDL encodings.
+**Now — in-progress:** Decided and recorded (PR #119 merged): one tag per oracle; an on-chain price notice per oracle; ordering by the folder and hold-up by oracles accepted; everything specified in CDDL describing the Plutus Data encoding, names hashed with blake2b-256 over a role-led tuple. The Lean model is being updated for tags per oracle, price notices and role-led names.
 
 **Acceptance:** Each point recorded in the decision record; the Lean model updated where a decision changes it.
 
 **Dependencies:** [Registry design decided](#registry-design)
 
-**Next:** Decide the encodings and the tag layout first; they gate the request script.
+**Next:** Finish the Lean update, then a fresh statement and mutation audit; close #116 when it lands.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR #119 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119)
 
 ## Executable model and conformance
 
@@ -318,6 +318,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0cf82cb427dc88c31e3666282d2c7b5a880107eb5042bafb0a82cf55da2e32fb`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4aced001e240996a3b9aee936ac4a1cafa46a2607ddd5451720b3c031b5be1e8`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

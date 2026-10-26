@@ -30,6 +30,11 @@ Added the design pages to [#107][107]: overview, request lifecycle, decisions wi
 
 Merged [#108][108] and then [#107][107], both with all six checks green; the design pages are live at https://cardano-foundation.github.io/cardano-mpfs-onchain/design/registries/.
 
+### Open registry points decided (PV)
+
+Settled the open points of [#116][i116] and recorded them in [docs(specs): settle tags, prices, ordering, hold-up and encodings #119][119]: one tag per oracle, so each oracle finds its work across every registry with one query; an on-chain price notice per oracle, so wallets can price a registry; ordering by the folder and hold-up by oracles accepted, with fairness left to oracle policy; and everything specified in CDDL describing the Plutus Data encoding, with names hashed over a role-led tuple. The Lean model update for these decisions has started.
+
+[119]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119
 [107]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107
 [108]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108
 [m3]: https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3

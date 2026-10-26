@@ -3,9 +3,9 @@
   "title": "Permissionless multi-oracle registries",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
-  "updatedAt": "2026-10-26T10:26:25Z",
+  "updatedAt": "2026-10-26T11:06:16Z",
   "operationalState": "running",
-  "summary": "The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107); its documentation is published on the documentation site. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
+  "summary": "The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107), and its documentation is published. The open points are decided (PR #119) and the Lean model is being updated for them. No validator, builder or conformance work has started.",
   "groups": [
     {
       "id": "design-and-proof",
@@ -149,14 +149,19 @@
         "note": "One ticket for all four points; each may become its own decision."
       },
       "owner": "paolino",
-      "state": "decision",
-      "summary": "Not started. Tag per registry or per oracle; ordering as an auction; hold-up by complementary oracles; CBOR in CDDL encodings.",
+      "state": "in-progress",
+      "summary": "Decided and recorded (PR #119 merged): one tag per oracle; an on-chain price notice per oracle; ordering by the folder and hold-up by oracles accepted; everything specified in CDDL describing the Plutus Data encoding, names hashed with blake2b-256 over a role-led tuple. The Lean model is being updated for tags per oracle, price notices and role-led names.",
       "acceptance": "Each point recorded in the decision record; the Lean model updated where a decision changes it.",
-      "next": "Decide the encodings and the tag layout first; they gate the request script.",
+      "next": "Finish the Lean update, then a fresh statement and mutation audit; close #116 when it lands.",
       "dependencies": [
         "registry-design"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #119 merged",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/119"
+        }
+      ]
     },
     {
       "id": "executable-model",
