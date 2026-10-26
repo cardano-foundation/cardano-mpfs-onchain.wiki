@@ -1,8 +1,8 @@
 # Permissionless multi-oracle registries
 
-Last reconciled: **2026-10-26T09:58:45Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
+Last reconciled: **2026-10-26T10:20:44Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
 
-The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. It awaits merge in PR #107 together with its design documentation, behind the CI repair in PR #108. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.
+The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. PR #107 carries it with its design documentation and is waiting for its checks after the Lean CI repair (PR #108) landed. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -37,7 +37,7 @@ gantt
     section Assurance, cost and operations
     Fold cost measured on a devnet [planned] :devnet-cost, 2025-01-06, 1d
     Shipped cages and new registries coexist [planned] :coexistence-docs, 2025-01-05, 1d
-    Lean proofs checked with the locked toolchain [review] :lean-ci, 2025-01-01, 1d
+    Lean proofs checked with the locked toolchain [landed] :done, lean-ci, 2025-01-01, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -258,7 +258,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [Fold cost measured on a devnet](#devnet-cost) | enabler | Ticketed — [#115](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/115) | planned | paolino |
 | [Shipped cages and new registries coexist](#coexistence-docs) | operation | Ticketed — [#117](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/117) | planned | paolino |
-| [Lean proofs checked with the locked toolchain](#lean-ci) | operation | Ticketed — [PR #108](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108), [#89](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/89) | review | paolino |
+| [Lean proofs checked with the locked toolchain](#lean-ci) | operation | Ticketed — [PR #108](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108), [#89](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/89) | landed | paolino |
 
 <a id="devnet-cost"></a>
 
@@ -304,20 +304,20 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. PR #108 covers the Lean part of #89; the Aiken pin and the dev-shell gate remain in #89. [PR #108](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108), [#89](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/89).
 
-**Now — review:** The registry Lean drifted to 4.35 and broke MpfsCage/Lib.lean on every new pull request; PR #108 builds with the locked 4.29 and its Lean check is green.
+**Now — landed:** The registry Lean drifted to 4.35 and broke MpfsCage/Lib.lean on every new pull request; PR #108 builds with the locked 4.29 and was merged with all six checks green.
 
 **Acceptance:** PR #108 merged with all checks green.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Merge PR #108, then update PR #107.
+**Next:** None for this milestone; the Aiken pin and the dev-shell gate remain in #89.
 
-**Evidence:** [PR #108 Lean check green](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108)
+**Evidence:** [PR #108 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108)
 
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b8bb8bbc5a9882209e61bbd4a72df4e3ee1c1c992d59c374a0e716fbbdf0fd61`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `11e391565a9f6124ec407f0010ec782e59d7fca545119851abb32784050b3f34`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

@@ -3,9 +3,9 @@
   "title": "Permissionless multi-oracle registries",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
-  "updatedAt": "2026-10-26T09:58:45Z",
+  "updatedAt": "2026-10-26T10:20:44Z",
   "operationalState": "running",
-  "summary": "The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. It awaits merge in PR #107 together with its design documentation, behind the CI repair in PR #108. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
+  "summary": "The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. PR #107 carries it with its design documentation and is waiting for its checks after the Lean CI repair (PR #108) landed. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
   "groups": [
     {
       "id": "design-and-proof",
@@ -408,14 +408,14 @@
         "note": "PR #108 covers the Lean part of #89; the Aiken pin and the dev-shell gate remain in #89."
       },
       "owner": "paolino",
-      "state": "review",
-      "summary": "The registry Lean drifted to 4.35 and broke MpfsCage/Lib.lean on every new pull request; PR #108 builds with the locked 4.29 and its Lean check is green.",
+      "state": "landed",
+      "summary": "The registry Lean drifted to 4.35 and broke MpfsCage/Lib.lean on every new pull request; PR #108 builds with the locked 4.29 and was merged with all six checks green.",
       "acceptance": "PR #108 merged with all checks green.",
-      "next": "Merge PR #108, then update PR #107.",
+      "next": "None for this milestone; the Aiken pin and the dev-shell gate remain in #89.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "PR #108 Lean check green",
+          "label": "PR #108 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108"
         }
       ]
