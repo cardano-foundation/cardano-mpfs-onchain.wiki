@@ -1,8 +1,8 @@
 # Permissionless multi-oracle registries
 
-Last reconciled: **2026-10-26T12:17:54Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
+Last reconciled: **2026-10-26T17:54:02Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
 
-The design is decided, modelled in Lean (78 theorems proved), independently audited and merged, and documented on the published site. The open points are settled (#116 closed). Registry rules, request tokens and oracle conditions were decided next (PR #122) and still need the Lean update. No validator, builder or conformance work has started.
+The design is decided, modelled in Lean (113 theorems proved), independently audited and merged, and documented on the published site. Registry rules, request tokens, registries without oracles, the present condition and oracle conditions are in the model (PR #124, closing #123) after one audited repair. No validator, builder or conformance work has started.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -25,7 +25,7 @@ gantt
     Design proved in Lean and audited [landed] :done, lean-model, 2025-01-02, 1d
     Design documented for readers [delivered] :done, design-documentation, 2025-01-03, 1d
     Open registry points settled [landed] :done, open-points, 2025-01-02, 1d
-    Registries constrained by rules and oracle conditions [in-progress] :active, registry-rules, 2025-01-03, 1d
+    Registries constrained by rules and oracle conditions [landed] :done, registry-rules, 2025-01-03, 1d
     section Executable model and conformance
     Executable model and replay corpus [planned] :executable-model, 2025-01-03, 1d
     Validators conform to the model [planned] :conformance-tests, 2025-01-06, 1d
@@ -51,7 +51,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Design proved in Lean and audited](#lean-model) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
 | [Design documented for readers](#design-documentation) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | delivered | paolino |
 | [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | landed | paolino |
-| [Registries constrained by rules and oracle conditions](#registry-rules) | enabler | Unticketed work | in-progress | paolino |
+| [Registries constrained by rules and oracle conditions](#registry-rules) | enabler | Ticketed — [#123](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/123), [PR #124](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124) | landed | paolino |
 
 <a id="registry-design"></a>
 
@@ -131,17 +131,17 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As registry creator, I want to constrain writes with an on-chain rule, possibly without any oracle, and let oracles attach the conditions their judgment depends on, so that simple registries need no oracle, and approvals stay valid only while what the oracles assumed still holds.**
 
-**Tracking:** Unticketed work. Decision recorded in PR #122. The Lean model update and its audits have no ticket yet; filing one waits for the operator to staff the work.
+**Tracking:** Ticketed. Decision in PR #122; Lean model, audits and docs in PR #124, which closes #123. [#123](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/123), [PR #124](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124).
 
-**Now — in-progress:** Decided and recorded (PR #122): a rule is a compiled minting policy minting the request token at creation; every request carries a request token; a registry needs an oracle or a rule; approvals may carry oracle conditions bound in their names; the condition language gains present; empty folds are allowed. Not yet in the Lean model.
+**Now — landed:** Decided (PR #122) and modelled (PR #124): rules fixed at creation judge exactly the created request and the creating signatures and are never consulted again; request tokens are minted by the rule policy or the release policy, required by the fold and burned by every exit; registries without oracles need a rule; approvals carry oracle conditions proved at the request turn; empty folds are allowed. 113 theorems proved. The first audit found two weak theorems and two unprotected guards; after the repair the statement audit passed and no mutant survived (105 of 113 theorems killed, the rest blocked by dependency attribution only).
 
 **Acceptance:** Lean model updated and independently audited for rules, request tokens, present and oracle conditions.
 
 **Dependencies:** [Open registry points settled](#open-points)
 
-**Next:** Staff the Lean update and its audits; file a ticket for it.
+**Next:** None for the model; the validators implement it under #110, #111 and #112.
 
-**Evidence:** [PR #122 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122)
+**Evidence:** [PR #122 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122), [PR #124 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124)
 
 ## Executable model and conformance
 
@@ -338,6 +338,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `273135fdfe661e957f8e5da3276743170a3bc9c45b1872ae045fe515c928da92`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `cc4be82dd4ca72771913b6e195efe96d91537e2e8abaa675570753e324a79e9b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

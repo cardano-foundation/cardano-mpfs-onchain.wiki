@@ -3,9 +3,9 @@
   "title": "Permissionless multi-oracle registries",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
-  "updatedAt": "2026-10-26T12:17:54Z",
+  "updatedAt": "2026-10-26T17:54:02Z",
   "operationalState": "running",
-  "summary": "The design is decided, modelled in Lean (78 theorems proved), independently audited and merged, and documented on the published site. The open points are settled (#116 closed). Registry rules, request tokens and oracle conditions were decided next (PR #122) and still need the Lean update. No validator, builder or conformance work has started.",
+  "summary": "The design is decided, modelled in Lean (113 theorems proved), independently audited and merged, and documented on the published site. Registry rules, request tokens, registries without oracles, the present condition and oracle conditions are in the model (PR #124, closing #123) after one audited repair. No validator, builder or conformance work has started.",
   "groups": [
     {
       "id": "design-and-proof",
@@ -176,15 +176,24 @@
       "want": "to constrain writes with an on-chain rule, possibly without any oracle, and let oracles attach the conditions their judgment depends on",
       "benefit": "simple registries need no oracle, and approvals stay valid only while what the oracles assumed still holds",
       "tracking": {
-        "kind": "unticketed",
-        "tickets": [],
-        "note": "Decision recorded in PR #122. The Lean model update and its audits have no ticket yet; filing one waits for the operator to staff the work."
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#123",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/123"
+          },
+          {
+            "label": "PR #124",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124"
+          }
+        ],
+        "note": "Decision in PR #122; Lean model, audits and docs in PR #124, which closes #123."
       },
       "owner": "paolino",
-      "state": "in-progress",
-      "summary": "Decided and recorded (PR #122): a rule is a compiled minting policy minting the request token at creation; every request carries a request token; a registry needs an oracle or a rule; approvals may carry oracle conditions bound in their names; the condition language gains present; empty folds are allowed. Not yet in the Lean model.",
+      "state": "landed",
+      "summary": "Decided (PR #122) and modelled (PR #124): rules fixed at creation judge exactly the created request and the creating signatures and are never consulted again; request tokens are minted by the rule policy or the release policy, required by the fold and burned by every exit; registries without oracles need a rule; approvals carry oracle conditions proved at the request turn; empty folds are allowed. 113 theorems proved. The first audit found two weak theorems and two unprotected guards; after the repair the statement audit passed and no mutant survived (105 of 113 theorems killed, the rest blocked by dependency attribution only).",
       "acceptance": "Lean model updated and independently audited for rules, request tokens, present and oracle conditions.",
-      "next": "Staff the Lean update and its audits; file a ticket for it.",
+      "next": "None for the model; the validators implement it under #110, #111 and #112.",
       "dependencies": [
         "open-points"
       ],
@@ -192,6 +201,10 @@
         {
           "label": "PR #122 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122"
+        },
+        {
+          "label": "PR #124 merged",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124"
         }
       ]
     },

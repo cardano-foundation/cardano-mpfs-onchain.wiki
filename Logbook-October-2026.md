@@ -38,6 +38,14 @@ Settled the open points of [#116][i116] and recorded them in [docs(specs): settl
 
 The Lean model was extended for tags per oracle, price notices and role-led names and audited again: the statement audit passed and no mutant survived ([feat(lean): tags per oracle, price notices and role-led names #121][121], closing [#116][i116]). The documentation site gained a light and dark theme toggle ([#120][120]). Then registries gained rules: a rule is a compiled minting policy that mints the request token and checks each request once at creation, reaching the tree only by demanding conditions that the fold proves; every request now carries a request token; a registry needs an oracle or a rule; oracles may attach conditions to their approvals so that an approval is only usable while what they assumed still holds ([docs(specs): registry rules, request tokens and oracle conditions #122][122]).
 
+### Rules in the Lean model (PV)
+
+Issue: [#123][i123]
+
+The Lean model now covers registry rules, request tokens, registries without oracles, the `present` condition and oracle conditions on approvals ([feat(lean): registry rules, request tokens and oracle conditions #124][124]). The first audits found two theorems weaker than the decisions (dead approvals with conditions, a rule-burn theorem true by definition) and two guards no theorem protected (the request and signatures a rule judges, and the policy that mints the request token). One repair closed all four: the statement audit passed and the mutation audit ran 145 mutants, none surviving; 113 theorems are proved. The decision record now says that approvals carrying conditions are found by listing judgment outputs, since their names cannot be computed in advance.
+
+[124]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/124
+[i123]: https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/123
 [120]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/120
 [121]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/121
 [122]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/122
