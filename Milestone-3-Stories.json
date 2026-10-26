@@ -1,0 +1,424 @@
+{
+  "schema": "milestone-stories/v1",
+  "title": "Permissionless multi-oracle registries",
+  "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
+  "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
+  "updatedAt": "2026-10-26T09:58:45Z",
+  "operationalState": "running",
+  "summary": "The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. It awaits merge in PR #107 together with its design documentation, behind the CI repair in PR #108. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
+  "groups": [
+    {
+      "id": "design-and-proof",
+      "title": "Design and formal proof"
+    },
+    {
+      "id": "conformance",
+      "title": "Executable model and conformance"
+    },
+    {
+      "id": "on-chain",
+      "title": "On-chain validators"
+    },
+    {
+      "id": "off-chain",
+      "title": "Off-chain transactions and queries"
+    },
+    {
+      "id": "assurance-and-operations",
+      "title": "Assurance, cost and operations"
+    }
+  ],
+  "stories": [
+    {
+      "id": "registry-design",
+      "group": "design-and-proof",
+      "title": "Registry design decided",
+      "kind": "enabler",
+      "persona": "registry creator",
+      "want": "a recorded design for registries that name their oracles, with every rejected alternative",
+      "benefit": "implementers and reviewers share one authority",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "PR #107",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+          }
+        ],
+        "note": "The decision record specs/request-approval-fold/decisions.md is part of PR #107."
+      },
+      "owner": "paolino",
+      "state": "review",
+      "summary": "Decided in October 2026 through a single-oracle version, a multi-oracle version, two audits and one repair; one exit per time window, equivocation accepted.",
+      "acceptance": "Decision record merged on the default branch.",
+      "next": "Merge PR #107 once all checks are green.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #107 decision record",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+        }
+      ]
+    },
+    {
+      "id": "lean-model",
+      "group": "design-and-proof",
+      "title": "Design proved in Lean and audited",
+      "kind": "enabler",
+      "persona": "implementer",
+      "want": "every guarantee of the design proved over a model and checked by independent auditors",
+      "benefit": "the validators have a precise target",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "PR #107",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+          }
+        ],
+        "note": "Model, theorems, witnesses and ledgers are in PR #107."
+      },
+      "owner": "paolino",
+      "state": "review",
+      "summary": "60 theorems proved with standard axioms only. Statement and proof re-audit passed (only the uncommissioned blind readback open); mutation re-audit: 98 mutants, none survives; three rows uncountable by the strict rule, none a defect.",
+      "acceptance": "Model and proofs merged; Lean CI green.",
+      "next": "Merge PR #107 after PR #108 repairs the Lean CI toolchain.",
+      "dependencies": [
+        "registry-design"
+      ],
+      "evidence": [
+        {
+          "label": "PR #107 Lean model and audits",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+        }
+      ]
+    },
+    {
+      "id": "design-documentation",
+      "group": "design-and-proof",
+      "title": "Design documented for readers",
+      "kind": "enabler",
+      "persona": "reviewer or integrator",
+      "want": "pages explaining the lifecycle, the decisions with their alternatives, the economics and the proofs, with diagrams",
+      "benefit": "the design can be understood without reading Lean",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "PR #107",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+          }
+        ],
+        "note": "Docs pages under docs/design/registries are part of PR #107; they replace the old roadmap page."
+      },
+      "owner": "paolino",
+      "state": "review",
+      "summary": "Five pages with eleven diagrams, rendered and inspected; presentation gate clean; strict site build green locally.",
+      "acceptance": "Pages published on the documentation site after merge.",
+      "next": "Merge PR #107, then verify the published site.",
+      "dependencies": [
+        "lean-model"
+      ],
+      "evidence": [
+        {
+          "label": "PR #107 design pages",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+        }
+      ]
+    },
+    {
+      "id": "open-points",
+      "group": "design-and-proof",
+      "title": "Open registry points settled",
+      "kind": "enabler",
+      "persona": "implementer",
+      "want": "the tag layout, the ordering policy, the hold-up stance and the encodings decided",
+      "benefit": "validators and builders can be written without guessing",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#116",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116"
+          }
+        ],
+        "note": "One ticket for all four points; each may become its own decision."
+      },
+      "owner": "paolino",
+      "state": "decision",
+      "summary": "Not started. Tag per registry or per oracle; ordering as an auction; hold-up by complementary oracles; CBOR in CDDL encodings.",
+      "acceptance": "Each point recorded in the decision record; the Lean model updated where a decision changes it.",
+      "next": "Decide the encodings and the tag layout first; they gate the request script.",
+      "dependencies": [
+        "registry-design"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "executable-model",
+      "group": "conformance",
+      "title": "Executable model and replay corpus",
+      "kind": "enabler",
+      "persona": "implementer",
+      "want": "to run the Lean model on concrete scenarios",
+      "benefit": "implementations can be compared with it",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#109",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/109"
+          }
+        ],
+        "note": "Whole ticket."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started. Step function, codecs, driver and corpus were omitted from the audited model on purpose.",
+      "acceptance": "Step-function correspondence theorem; every witness replays through the driver; corpus committed.",
+      "next": "Start after the Lean model lands.",
+      "dependencies": [
+        "lean-model"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "conformance-tests",
+      "group": "conformance",
+      "title": "Validators conform to the model",
+      "kind": "outcome",
+      "persona": "registry user",
+      "want": "the deployed validators to behave as the proved model",
+      "benefit": "the proofs say something about the chain",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#114",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/114"
+          }
+        ],
+        "note": "Whole ticket."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Every corpus scenario agrees between Aiken and Lean in CI; a seeded validator defect is caught.",
+      "next": "Wait for the executable model and the validators.",
+      "dependencies": [
+        "executable-model",
+        "request-script",
+        "registry-fold",
+        "request-exits"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "request-script",
+      "group": "on-chain",
+      "title": "One request script for every registry",
+      "kind": "product",
+      "persona": "requester",
+      "want": "to send a request to any registry through one release-wide address, and oracles to judge it without touching it",
+      "benefit": "no registry publishes its own script and oracles never contend",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#110",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/110"
+          }
+        ],
+        "note": "Whole ticket: tag minting, judgment minting, judgment burn and request spending."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Validator and policy pass the conformance corpus; negative tests for every guard in the semantic-atom ledger.",
+      "next": "Start after the encodings are decided.",
+      "dependencies": [
+        "open-points",
+        "lean-model"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "registry-fold",
+      "group": "on-chain",
+      "title": "Anyone folds approved requests",
+      "kind": "product",
+      "persona": "folder",
+      "want": "to fold approved requests into any registry and keep their remainders",
+      "benefit": "folding is an open service and no registry depends on its creator to move",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#111",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/111"
+          }
+        ],
+        "note": "Whole ticket: registry creation and the fold."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Conformance corpus passes; negative tests for missing approval, false condition, wrong order, duplicate request and underpaid oracle.",
+      "next": "Start with the request script.",
+      "dependencies": [
+        "request-script"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "request-exits",
+      "group": "on-chain",
+      "title": "Requests settle or return after the deadline",
+      "kind": "product",
+      "persona": "requester",
+      "want": "a request that did not fold to be settled in its window or returned to me after it",
+      "benefit": "no request is stuck and every oracle that answered is paid",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#112",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/112"
+          }
+        ],
+        "note": "Whole ticket: complete account and owner withdrawal."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Conformance corpus passes, including the window boundaries; each exit rejected outside its window.",
+      "next": "Start with the request script.",
+      "dependencies": [
+        "request-script"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "builders-queries",
+      "group": "off-chain",
+      "title": "Requesters, oracles and folders can act and find work",
+      "kind": "product",
+      "persona": "oracle or folder operator",
+      "want": "transaction builders for every step and queries for pending and approved requests",
+      "benefit": "running an oracle or a folder needs no custom chain code",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#113",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/113"
+          }
+        ],
+        "note": "Whole ticket."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Builders produce transactions accepted on a devnet; replay rebuilds a registry tree from chain history.",
+      "next": "Start once the validators exist.",
+      "dependencies": [
+        "request-script",
+        "registry-fold",
+        "request-exits"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "devnet-cost",
+      "group": "assurance-and-operations",
+      "title": "Fold cost measured on a devnet",
+      "kind": "enabler",
+      "persona": "folder",
+      "want": "to know the cost of a fold per request, per condition and per judgment",
+      "benefit": "bids and batch sizes can be set from data",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#115",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/115"
+          }
+        ],
+        "note": "Whole ticket."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Devnet end-to-end run in CI; cost table published.",
+      "next": "Start once builders exist.",
+      "dependencies": [
+        "builders-queries"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "coexistence-docs",
+      "group": "assurance-and-operations",
+      "title": "Shipped cages and new registries coexist",
+      "kind": "operation",
+      "persona": "existing cage operator",
+      "want": "to know whether my cage migrates or lives alongside new registries",
+      "benefit": "no existing user is stranded",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#117",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/117"
+          }
+        ],
+        "note": "Whole ticket, including documentation of both behaviours."
+      },
+      "owner": "paolino",
+      "state": "planned",
+      "summary": "Not started.",
+      "acceptance": "Migration or coexistence decision recorded; docs describe both shipped behaviours.",
+      "next": "Decide after the validators land.",
+      "dependencies": [
+        "registry-fold",
+        "request-exits"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "lean-ci",
+      "group": "assurance-and-operations",
+      "title": "Lean proofs checked with the locked toolchain",
+      "kind": "operation",
+      "persona": "maintainer",
+      "want": "CI to build the proofs with the Lean version the flake locks",
+      "benefit": "proofs do not break when the runner registry drifts",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "PR #108",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108"
+          },
+          {
+            "label": "#89",
+            "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/89"
+          }
+        ],
+        "note": "PR #108 covers the Lean part of #89; the Aiken pin and the dev-shell gate remain in #89."
+      },
+      "owner": "paolino",
+      "state": "review",
+      "summary": "The registry Lean drifted to 4.35 and broke MpfsCage/Lib.lean on every new pull request; PR #108 builds with the locked 4.29 and its Lean check is green.",
+      "acceptance": "PR #108 merged with all checks green.",
+      "next": "Merge PR #108, then update PR #107.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #108 Lean check green",
+          "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108"
+        }
+      ]
+    }
+  ]
+}
