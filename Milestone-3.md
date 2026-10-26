@@ -1,8 +1,8 @@
 # Permissionless multi-oracle registries
 
-Last reconciled: **2026-10-26T10:20:44Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
+Last reconciled: **2026-10-26T10:26:25Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3).
 
-The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. PR #107 carries it with its design documentation and is waiting for its checks after the Lean CI repair (PR #108) landed. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.
+The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107); its documentation is published on the documentation site. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -21,9 +21,9 @@ gantt
     tickInterval 1day
     todayMarker off
     section Design and formal proof
-    Registry design decided [review] :registry-design, 2025-01-01, 1d
-    Design proved in Lean and audited [review] :lean-model, 2025-01-02, 1d
-    Design documented for readers [review] :design-documentation, 2025-01-03, 1d
+    Registry design decided [landed] :done, registry-design, 2025-01-01, 1d
+    Design proved in Lean and audited [landed] :done, lean-model, 2025-01-02, 1d
+    Design documented for readers [delivered] :done, design-documentation, 2025-01-03, 1d
     Open registry points settled [decision] :crit, open-points, 2025-01-02, 1d
     section Executable model and conformance
     Executable model and replay corpus [planned] :executable-model, 2025-01-03, 1d
@@ -46,9 +46,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [Registry design decided](#registry-design) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | review | paolino |
-| [Design proved in Lean and audited](#lean-model) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | review | paolino |
-| [Design documented for readers](#design-documentation) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | review | paolino |
+| [Registry design decided](#registry-design) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
+| [Design proved in Lean and audited](#lean-model) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | landed | paolino |
+| [Design documented for readers](#design-documentation) | enabler | Ticketed — [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107) | delivered | paolino |
 | [Open registry points settled](#open-points) | enabler | Ticketed — [#116](https://github.com/cardano-foundation/cardano-mpfs-onchain/issues/116) | decision | paolino |
 
 <a id="registry-design"></a>
@@ -59,15 +59,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. The decision record specs/request-approval-fold/decisions.md is part of PR #107. [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107).
 
-**Now — review:** Decided in October 2026 through a single-oracle version, a multi-oracle version, two audits and one repair; one exit per time window, equivocation accepted.
+**Now — landed:** Decided in October 2026 through a single-oracle version, a multi-oracle version, two audits and one repair; one exit per time window, equivocation accepted.
 
 **Acceptance:** Decision record merged on the default branch.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Merge PR #107 once all checks are green.
+**Next:** Keep the record current as the open points are decided.
 
-**Evidence:** [PR #107 decision record](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107)
+**Evidence:** [PR #107 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107)
 
 <a id="lean-model"></a>
 
@@ -77,15 +77,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Model, theorems, witnesses and ledgers are in PR #107. [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107).
 
-**Now — review:** 60 theorems proved with standard axioms only. Statement and proof re-audit passed (only the uncommissioned blind readback open); mutation re-audit: 98 mutants, none survives; three rows uncountable by the strict rule, none a defect.
+**Now — landed:** 60 theorems proved with standard axioms only. Statement and proof re-audit passed (only the uncommissioned blind readback open); mutation re-audit: 98 mutants, none survives; three rows uncountable by the strict rule, none a defect. Merged with the Lean check green on the locked toolchain.
 
 **Acceptance:** Model and proofs merged; Lean CI green.
 
 **Dependencies:** [Registry design decided](#registry-design)
 
-**Next:** Merge PR #107 after PR #108 repairs the Lean CI toolchain.
+**Next:** Extend into an executable model (#109).
 
-**Evidence:** [PR #107 Lean model and audits](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107)
+**Evidence:** [PR #107 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107)
 
 <a id="design-documentation"></a>
 
@@ -95,15 +95,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Docs pages under docs/design/registries are part of PR #107; they replace the old roadmap page. [PR #107](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107).
 
-**Now — review:** Five pages with eleven diagrams, rendered and inspected; presentation gate clean; strict site build green locally.
+**Now — delivered:** Five pages with eleven diagrams, published on the documentation site; the old roadmap page is retired.
 
 **Acceptance:** Pages published on the documentation site after merge.
 
 **Dependencies:** [Design proved in Lean and audited](#lean-model)
 
-**Next:** Merge PR #107, then verify the published site.
+**Next:** Update the pages whenever a decision or the model changes.
 
-**Evidence:** [PR #107 design pages](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107)
+**Evidence:** [PR #107 merged](https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107), [Published design pages](https://cardano-foundation.github.io/cardano-mpfs-onchain/design/registries/)
 
 <a id="open-points"></a>
 
@@ -318,6 +318,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `11e391565a9f6124ec407f0010ec782e59d7fca545119851abb32784050b3f34`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0cf82cb427dc88c31e3666282d2c7b5a880107eb5042bafb0a82cf55da2e32fb`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

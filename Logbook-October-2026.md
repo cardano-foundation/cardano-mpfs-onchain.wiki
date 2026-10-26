@@ -28,6 +28,8 @@ The Lean CI job used the runner registry's Lean, which drifted to 4.35 and broke
 
 Added the design pages to [#107][107]: overview, request lifecycle, decisions with the alternatives they rejected, economics, and the formal model with its audits. They replace the September roadmap page.
 
+Merged [#108][108] and then [#107][107], both with all six checks green; the design pages are live at https://cardano-foundation.github.io/cardano-mpfs-onchain/design/registries/.
+
 [107]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107
 [108]: https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/108
 [m3]: https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3

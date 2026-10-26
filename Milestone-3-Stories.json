@@ -3,9 +3,9 @@
   "title": "Permissionless multi-oracle registries",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/milestone/3",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-mpfs-onchain/wiki/Milestone-3",
-  "updatedAt": "2026-10-26T10:20:44Z",
+  "updatedAt": "2026-10-26T10:26:25Z",
   "operationalState": "running",
-  "summary": "The design is decided, modelled in Lean (60 theorems proved) and independently audited: the statement audit passed and no mutant survived. PR #107 carries it with its design documentation and is waiting for its checks after the Lean CI repair (PR #108) landed. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
+  "summary": "The design is decided, modelled in Lean (60 theorems proved), independently audited and merged (PR #107); its documentation is published on the documentation site. No validator, builder or conformance work has started; the next step is settling the open points (tags, ordering, hold-up, encodings), then the executable model and the request script.",
   "groups": [
     {
       "id": "design-and-proof",
@@ -48,14 +48,14 @@
         "note": "The decision record specs/request-approval-fold/decisions.md is part of PR #107."
       },
       "owner": "paolino",
-      "state": "review",
+      "state": "landed",
       "summary": "Decided in October 2026 through a single-oracle version, a multi-oracle version, two audits and one repair; one exit per time window, equivocation accepted.",
       "acceptance": "Decision record merged on the default branch.",
-      "next": "Merge PR #107 once all checks are green.",
+      "next": "Keep the record current as the open points are decided.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "PR #107 decision record",
+          "label": "PR #107 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
         }
       ]
@@ -79,16 +79,16 @@
         "note": "Model, theorems, witnesses and ledgers are in PR #107."
       },
       "owner": "paolino",
-      "state": "review",
-      "summary": "60 theorems proved with standard axioms only. Statement and proof re-audit passed (only the uncommissioned blind readback open); mutation re-audit: 98 mutants, none survives; three rows uncountable by the strict rule, none a defect.",
+      "state": "landed",
+      "summary": "60 theorems proved with standard axioms only. Statement and proof re-audit passed (only the uncommissioned blind readback open); mutation re-audit: 98 mutants, none survives; three rows uncountable by the strict rule, none a defect. Merged with the Lean check green on the locked toolchain.",
       "acceptance": "Model and proofs merged; Lean CI green.",
-      "next": "Merge PR #107 after PR #108 repairs the Lean CI toolchain.",
+      "next": "Extend into an executable model (#109).",
       "dependencies": [
         "registry-design"
       ],
       "evidence": [
         {
-          "label": "PR #107 Lean model and audits",
+          "label": "PR #107 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
         }
       ]
@@ -112,17 +112,21 @@
         "note": "Docs pages under docs/design/registries are part of PR #107; they replace the old roadmap page."
       },
       "owner": "paolino",
-      "state": "review",
-      "summary": "Five pages with eleven diagrams, rendered and inspected; presentation gate clean; strict site build green locally.",
+      "state": "delivered",
+      "summary": "Five pages with eleven diagrams, published on the documentation site; the old roadmap page is retired.",
       "acceptance": "Pages published on the documentation site after merge.",
-      "next": "Merge PR #107, then verify the published site.",
+      "next": "Update the pages whenever a decision or the model changes.",
       "dependencies": [
         "lean-model"
       ],
       "evidence": [
         {
-          "label": "PR #107 design pages",
+          "label": "PR #107 merged",
           "url": "https://github.com/cardano-foundation/cardano-mpfs-onchain/pull/107"
+        },
+        {
+          "label": "Published design pages",
+          "url": "https://cardano-foundation.github.io/cardano-mpfs-onchain/design/registries/"
         }
       ]
     },
